@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV-PRO — Resume Analyzer, Recruiter Screening &amp; AI Assistant</title>
+    <meta name="description" content="Modern resume ATS analyzer, multi-candidate recruiter screening dashboard, and general-purpose AI assistant.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+        <!-- Consistent Header Navigation -->
+        <header class="site-header" role="banner">
+            <div class="header-inner">
+                <button type="button" class="brand-btn" data-nav="candidate" aria-label="Go to CV-PRO Analyzer">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <path d="m9 15 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-name">CV-PRO</span>
+                        <span class="brand-tag">Suite</span>
+                    </span>
+                </button>
+
+                <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+                    <button type="button" class="nav-link active" id="nav-candidate" data-nav="candidate" aria-current="page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="13" y2="17"/>
+                        </svg>
+                        <span>Analyzer</span>
+                    </button>
+                    <button type="button" class="nav-link" id="nav-recruiter" data-nav="recruiter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>Recruiter</span>
+                    </button>
+                    <button type="button" class="nav-link" id="nav-assistant" data-nav="assistant">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+                        </svg>
+                        <span>AI Assistant</span>
+                    </button>
+                    <button type="button" class="nav-link" id="nav-history" data-nav="history">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>History</span>
+                    </button>
+                </nav>
+
+                <div class="header-actions">
+                    <button type="button" class="status-chip" id="header-ai-status" title="View AI connection status and settings">
+                        <span class="status-dot" id="header-ai-dot" aria-hidden="true"></span>
+                        <span id="header-ai-label">{{ ai_status.provider_label if ai_status else 'Checking...' }}</span>
+                    </button>
+
+                    <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle dark/light theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="icon-btn" id="settings-open-btn" aria-label="Open settings" title="Settings &amp; AI Status">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content" tabindex="-1">
+
+            <!-- VIEW 1: CANDIDATE ANALYZER -->
+            <section class="page-view active" id="view-candidate" aria-labelledby="candidate-heading">
+                <div class="page-header">
+                    <div>
+                        <h1 id="candidate-heading" class="page-title">Resume ATS Analyzer</h1>
+                        <p class="page-description">Upload a PDF resume to audit structure, check ATS readiness, or compare against a target job description.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn btn-ghost" id="candidate-sample-jd-btn">Load Sample JD</button>
+                        <button type="button" class="btn btn-secondary" data-nav="assistant">Open AI Assistant</button>
+                    </div>
+                </div>
+
+                <div class="two-col-layout">
+                    <!-- Input Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Upload &amp; Configure</h2>
+                            <span class="badge badge-neutral">Max 10 MB PDF</span>
+                        </div>
+
+                        <form id="candidate-form" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="candidate-file-input">Resume PDF</label>
+                                <div class="dropzone" id="candidate-drop-zone" role="button" tabindex="0" aria-label="Upload resume PDF file">
+                                    <input type="file" id="candidate-file-input" accept=".pdf,application/pdf" class="sr-only">
+                                    <div class="dropzone-prompt" id="candidate-upload-content">
+                                        <div class="dropzone-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17 8 12 3 7 8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                        </div>
+                                        <p class="dropzone-title">Drop your PDF here or <span class="text-accent">browse</span></p>
+                                        <p class="dropzone-hint">Selectable-text PDF only (non-scanned, max 10 MB)</p>
+                                    </div>
+                                    <div class="file-chip-row" id="candidate-file-info" hidden>
+                                        <div class="file-chip-icon" aria-hidden="true">PDF</div>
+                                        <div class="file-chip-meta">
+                                            <p class="file-chip-name" id="candidate-file-name">resume.pdf</p>
+                                            <p class="file-chip-size" id="candidate-file-size">0 KB</p>
+                                        </div>
+                                        <button type="button" class="icon-btn icon-btn-sm" id="candidate-remove-file" aria-label="Remove selected resume">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                                <line x1="6" y1="6" x2="18" y2="18"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label class="form-label" for="candidate-jd-input">Job Description <span class="label-optional">(Optional)</span></label>
+                                    <div class="label-meta">
+                                        <span id="candidate-jd-count" class="meta-text">0 words</span>
+                                        <button type="button" class="link-btn" id="candidate-clear-jd-btn" hidden>Clear</button>
+                                    </div>
+                                </div>
+                                <textarea id="candidate-jd-input" class="textarea" rows="7" placeholder="Paste the target job description here to compare matching skills and missing keywords. Leave blank for a Direct ATS structure check."></textarea>
+                            </div>
+
+                            <div class="form-error" id="candidate-form-error" role="alert" hidden></div>
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-secondary" id="direct-ats-btn">Direct ATS Check</button>
+                                <button type="submit" class="btn btn-primary" id="candidate-analyze-btn">
+                                    <span>Analyze Match</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                        <polyline points="12 5 19 12 12 19"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Results Card -->
+                    <div class="card results-card" id="candidate-results-panel" aria-live="polite">
+                        <!-- Empty State -->
+                        <div class="state-box" id="candidate-empty-state">
+                            <div class="state-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                            </div>
+                            <h2 class="state-title">Ready to analyze</h2>
+                            <p class="state-text">Upload a resume PDF on the left to inspect ATS formatting, checklist items, keyword overlap, and actionable feedback.</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="state-box" id="candidate-loading-state" hidden>
+                            <div class="spinner" aria-hidden="true"></div>
+                            <h2 class="state-title">Analyzing resume…</h2>
+                            <p class="state-text">Extracting text, auditing structure, and evaluating keyword relevance.</p>
+                        </div>
+
+                        <!-- Results Content -->
+                        <div class="results-content" id="candidate-dashboard-content" hidden>
+                            <div class="results-top-bar">
+                                <div>
+                                    <h2 class="card-title" id="candidate-result-heading">Evaluation Report</h2>
+                                    <p class="meta-text" id="candidate-result-sub">resume.pdf</p>
+                                </div>
+                                <span class="badge" id="candidate-score-badge">Ready</span>
+                            </div>
+
+                            <div class="score-overview">
+                                <div class="gauge-box">
+                                    <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+                                        <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                                        <circle class="gauge-fill" id="candidate-gauge-fill" cx="60" cy="60" r="50"></circle>
+                                    </svg>
+                                    <div class="gauge-center">
+                                        <span class="gauge-value" id="candidate-score-text">0%</span>
+                                        <span class="gauge-label" id="candidate-score-label">Score</span>
+                                    </div>
+                                </div>
+
+                                <div class="kpi-stack">
+                                    <div class="kpi-tile">
+                                        <span class="kpi-label">Evaluation Mode</span>
+                                        <span class="kpi-value" id="stats-score-type">Job Match</span>
+                                    </div>
+                                    <div class="kpi-tile">
+                                        <span class="kpi-label">Resume Words</span>
+                                        <span class="kpi-value" id="stats-words-val">0</span>
+                                        <span class="kpi-hint">Target: 400–800</span>
+                                    </div>
+                                    <div class="kpi-tile" id="jd-words-card">
+                                        <span class="kpi-label">Job Desc Words</span>
+                                        <span class="kpi-value" id="stats-jd-words-val">0</span>
+                                    </div>
+                                    <div class="kpi-tile" id="ats-secondary-card">
+                                        <span class="kpi-label">ATS Structure</span>
+                                        <span class="kpi-value" id="stats-ats-val">0/100</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="callout" id="candidate-suggestion-box">
+                                <h3 class="callout-title" id="candidate-suggestion-title">Summary</h3>
+                                <p class="callout-text" id="candidate-suggestion-desc"></p>
+                            </div>
+
+                            <!-- Resume Checklist -->
+                            <div class="accordion" id="accordion-checklist">
+                                <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-checklist">
+                                    <span>ATS Readiness Checklist (<span id="checklist-passed-count">0/0</span>)</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="accordion-body" id="panel-checklist">
+                                    <div class="checklist-grid" id="checklist-grid"></div>
+                                </div>
+                            </div>
+
+                            <!-- Issues -->
+                            <div class="accordion" id="accordion-issues">
+                                <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-issues">
+                                    <span>Issues &amp; Recommendations (<span id="issues-count">0</span>)</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="accordion-body" id="panel-issues">
+                                    <ul class="issues-list" id="issues-list-container"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Matching Skills -->
+                            <div class="accordion" id="accordion-matching-skills">
+                                <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-matching">
+                                    <span>Matching Skills &amp; Keywords (<span id="matching-skills-count">0</span>)</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="accordion-body" id="panel-matching">
+                                    <div class="tag-toolbar">
+                                        <input type="search" class="input-sm" id="matching-filter-input" placeholder="Filter matching keywords…" aria-label="Filter matching keywords">
+                                        <button type="button" class="btn btn-ghost btn-sm" id="copy-matching-btn">Copy</button>
+                                    </div>
+                                    <div class="tags-wrap" id="matching-skills-tags"></div>
+                                </div>
+                            </div>
+
+                            <!-- Missing Keywords -->
+                            <div class="accordion" id="accordion-missing-keywords">
+                                <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-missing">
+                                    <span>Missing Job Keywords (<span id="missing-keywords-count">0</span>)</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="accordion-body" id="panel-missing">
+                                    <div class="tag-toolbar">
+                                        <span class="meta-text">Add relevant terms naturally where accurate.</span>
+                                        <button type="button" class="btn btn-ghost btn-sm" id="copy-missing-btn">Copy</button>
+                                    </div>
+                                    <div class="tags-wrap" id="missing-keywords-tags"></div>
+                                </div>
+                            </div>
+
+                            <!-- Top Resume Keywords -->
+                            <div class="accordion" id="accordion-wordcloud">
+                                <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-wordcloud">
+                                    <span>Top Repeating Terms</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="accordion-body" id="panel-wordcloud" hidden>
+                                    <div class="wordcloud-wrap" id="wordcloud-tags"></div>
+                                </div>
+                            </div>
+
+                            <div class="results-footer-actions">
+                                <button type="button" class="btn btn-secondary" id="candidate-download-btn">Download Report (.txt)</button>
+                                <button type="button" class="btn btn-primary" id="candidate-ask-ai-btn">Ask AI About This Resume</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: RECRUITER SCREENING -->
+            <section class="page-view" id="view-recruiter" aria-labelledby="recruiter-heading" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 id="recruiter-heading" class="page-title">Recruiter Screening</h1>
+                        <p class="page-description">Upload multiple candidate resumes to score, filter, compare, and export a ranked shortlist.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn btn-ghost" id="recruiter-sample-jd-btn">Load Sample JD</button>
+                    </div>
+                </div>
+
+                <div class="two-col-layout recruiter-layout">
+                    <!-- Recruiter Inputs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Screening Criteria</h2>
+                            <span class="badge badge-neutral">Batch PDF</span>
+                        </div>
+
+                        <form id="recruiter-form" novalidate>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label class="form-label" for="recruiter-jd-input">Role Job Description</label>
+                                    <span id="recruiter-jd-count" class="meta-text">0 words</span>
+                                </div>
+                                <textarea id="recruiter-jd-input" class="textarea" rows="7" placeholder="Paste the role description, required skills, and responsibilities…" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="recruiter-file-input">Candidate Resumes (Multi-PDF)</label>
+                                <div class="dropzone" id="recruiter-drop-zone" role="button" tabindex="0" aria-label="Upload multiple candidate PDF resumes">
+                                    <input type="file" id="recruiter-file-input" accept=".pdf,application/pdf" multiple class="sr-only">
+                                    <div class="dropzone-prompt" id="recruiter-upload-content">
+                                        <div class="dropzone-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <polyline points="14 2 14 8 20 8"/>
+                                                <line x1="12" y1="18" x2="12" y2="12"/>
+                                                <line x1="9" y1="15" x2="15" y2="15"/>
+                                            </svg>
+                                        </div>
+                                        <p class="dropzone-title">Drop multiple PDFs or <span class="text-accent">select files</span></p>
+                                        <p class="dropzone-hint">Up to 10 MB total per request</p>
+                                    </div>
+                                    <div class="multi-file-summary" id="recruiter-file-info" hidden>
+                                        <div class="multi-file-header">
+                                            <div>
+                                                <p class="file-chip-name" id="recruiter-files-count">0 resumes selected</p>
+                                                <p class="file-chip-size" id="recruiter-files-size">0 KB</p>
+                                            </div>
+                                            <button type="button" class="link-btn danger-text" id="recruiter-remove-files">Clear All</button>
+                                        </div>
+                                        <div class="file-pills" id="recruiter-pill-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-error" id="recruiter-form-error" role="alert" hidden></div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="recruiter-analyze-btn">
+                                <span>Score &amp; Rank Resumes</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Recruiter Results -->
+                    <div class="card results-card" id="recruiter-results-panel" aria-live="polite">
+                        <div class="state-box" id="recruiter-empty-state">
+                            <div class="state-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                    <path d="M4 22h16"/>
+                                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>
+                                </svg>
+                            </div>
+                            <h2 class="state-title">Candidate leaderboard</h2>
+                            <p class="state-text">Ranked candidates, summary stats, search filters, and CSV export will appear here after screening.</p>
+                        </div>
+
+                        <div class="state-box" id="recruiter-loading-state" hidden>
+                            <div class="spinner" aria-hidden="true"></div>
+                            <h2 class="state-title">Scoring candidates…</h2>
+                            <p class="state-text">Comparing each resume against the role description and computing ATS scores.</p>
+                        </div>
+
+                        <div class="results-content" id="recruiter-dashboard-content" hidden>
+                            <div class="results-top-bar">
+                                <div>
+                                    <h2 class="card-title">Ranked Candidates</h2>
+                                    <p class="meta-text" id="recruiter-results-sub">0 candidates scored</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">Export CSV</button>
+                            </div>
+
+                            <div class="summary-kpis">
+                                <div class="kpi-tile">
+                                    <span class="kpi-label">Processed</span>
+                                    <span class="kpi-value" id="rec-kpi-processed">0</span>
+                                </div>
+                                <div class="kpi-tile">
+                                    <span class="kpi-label">Average</span>
+                                    <span class="kpi-value" id="rec-kpi-avg">0%</span>
+                                </div>
+                                <div class="kpi-tile">
+                                    <span class="kpi-label">Top Match</span>
+                                    <span class="kpi-value" id="rec-kpi-top">0%</span>
+                                </div>
+                                <div class="kpi-tile">
+                                    <span class="kpi-label">Shortlisted (≥70%)</span>
+                                    <span class="kpi-value" id="rec-kpi-shortlisted">0</span>
+                                </div>
+                            </div>
+
+                            <div class="callout callout-warning" id="recruiter-skipped-box" hidden>
+                                <h3 class="callout-title">Some files were skipped</h3>
+                                <ul class="issues-list" id="recruiter-skipped-list"></ul>
+                            </div>
+
+                            <div class="table-toolbar">
+                                <input type="search" class="input-sm" id="recruiter-search-input" placeholder="Search name, file, or skill…" aria-label="Search candidates">
+                                <select class="select-sm" id="recruiter-filter-score" aria-label="Filter by minimum score">
+                                    <option value="0">All scores</option>
+                                    <option value="70">Strong match (≥70%)</option>
+                                    <option value="40">Moderate+ (≥40%)</option>
+                                </select>
+                                <select class="select-sm" id="recruiter-sort-by" aria-label="Sort candidates">
+                                    <option value="score">Sort: Match Score</option>
+                                    <option value="ats">Sort: ATS Score</option>
+                                    <option value="name">Sort: Name (A–Z)</option>
+                                    <option value="skills">Sort: Matched Skills</option>
+                                </select>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Candidate</th>
+                                            <th class="align-right">Match</th>
+                                            <th class="align-right hide-sm">ATS</th>
+                                            <th class="align-center">Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaderboard-rows"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: GENERAL-PURPOSE AI ASSISTANT -->
+            <section class="page-view" id="view-assistant" aria-labelledby="assistant-heading" hidden>
+                <div class="chat-workspace">
+                    <!-- Chat History Sidebar -->
+                    <aside class="chat-sidebar" id="chat-sidebar" aria-label="Conversation history">
+                        <div class="chat-sidebar-header">
+                            <button type="button" class="btn btn-primary btn-block" id="new-chat-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span>New Chat</span>
+                            </button>
+                            <button type="button" class="icon-btn sidebar-close-btn" id="chat-sidebar-close" aria-label="Close chat history">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="chat-sessions-list" id="chat-sessions-list" role="list"></div>
+
+                        <div class="chat-sidebar-footer">
+                            <button type="button" class="btn btn-ghost btn-sm btn-block" id="clear-all-chats-btn">Clear All Conversations</button>
+                        </div>
+                    </aside>
+
+                    <!-- Main Chat Pane -->
+                    <div class="chat-main">
+                        <div class="chat-topbar">
+                            <div class="chat-topbar-left">
+                                <button type="button" class="icon-btn mobile-sidebar-btn" id="chat-sidebar-toggle" aria-label="Show chat history">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <line x1="9" y1="3" x2="9" y2="21"/>
+                                    </svg>
+                                </button>
+                                <div>
+                                    <h1 id="assistant-heading" class="chat-title">AI Assistant</h1>
+                                    <p class="chat-subtitle" id="chat-mode-subtitle">General-purpose assistant • Checking connection…</p>
+                                </div>
+                            </div>
+                            <div class="chat-topbar-right">
+                                <label class="toggle-pill" id="resume-context-toggle-wrap" title="Include your uploaded resume when answering relevant questions">
+                                    <input type="checkbox" id="resume-context-toggle" checked>
+                                    <span class="toggle-pill-dot" aria-hidden="true"></span>
+                                    <span id="resume-context-label">Resume context: Off</span>
+                                </label>
+                                <button type="button" class="btn btn-ghost btn-sm" id="clear-current-chat-btn">Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-banner" id="chat-local-banner" hidden>
+                            <span>Running in <strong>Smart Local Mode</strong> — handles general tech/career questions, math, templates, and resume analysis offline. Add a backend <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> in <code>.env</code> for full live AI answers.</span>
+                            <button type="button" class="link-btn" id="banner-setup-btn">Setup Guide</button>
+                        </div>
+
+                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+                        <div class="chat-suggestions" id="chat-suggestions"></div>
+
+                        <form id="chat-input-form" class="chat-composer" novalidate>
+                            <label for="chat-user-message" class="sr-only">Message AI Assistant</label>
+                            <textarea id="chat-user-message" rows="1" placeholder="Ask anything — general questions, coding, writing, math, or your resume…" maxlength="4000"></textarea>
+                            <div class="composer-actions">
+                                <span class="composer-hint hide-sm">Enter to send · Shift+Enter newline</span>
+                                <button type="submit" class="btn btn-primary btn-sm" id="chat-send-btn" aria-label="Send message">
+                                    <span>Send</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: HISTORY -->
+            <section class="page-view" id="view-history" aria-labelledby="history-heading" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1 id="history-heading" class="page-title">Analysis History</h1>
+                        <p class="page-description">Recent resume analyses and recruiter screening batches saved privately in this browser.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn btn-ghost danger-text" id="clear-history-btn">Clear History</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-toolbar">
+                        <input type="search" class="input-sm" id="history-search-input" placeholder="Search history by file or type…" aria-label="Search history">
+                        <select class="select-sm" id="history-type-filter" aria-label="Filter history by type">
+                            <option value="all">All records</option>
+                            <option value="candidate">Candidate analyses</option>
+                            <option value="recruiter">Recruiter batches</option>
+                        </select>
+                    </div>
+
+                    <div id="history-list-container" class="history-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Consistent Footer -->
+        <footer class="site-footer" role="contentinfo">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <span class="footer-brand">CV-PRO Suite</span>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <span class="footer-note">Resumes are processed in server memory and never stored permanently.</span>
+                </div>
+                <div class="footer-links">
+                    <button type="button" class="link-btn" data-nav="candidate">Analyzer</button>
+                    <button type="button" class="link-btn" data-nav="recruiter">Recruiter</button>
+                    <button type="button" class="link-btn" data-nav="assistant">AI Assistant</button>
+                    <button type="button" class="link-btn" data-nav="history">History</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Recruiter Candidate Detail Modal -->
+    <div class="modal-backdrop" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="modal-candidate-name">Candidate Name</h2>
+                    <p class="meta-text" id="modal-candidate-filename">resume.pdf</p>
+                </div>
+                <button type="button" class="icon-btn" id="close-details-modal" aria-label="Close candidate details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="summary-kpis modal-kpis">
+                    <div class="kpi-tile">
+                        <span class="kpi-label">Match Score</span>
+                        <span class="kpi-value" id="modal-candidate-score">0%</span>
+                        <div class="progress-bar"><div class="progress-fill" id="modal-candidate-score-bar"></div></div>
+                    </div>
+                    <div class="kpi-tile">
+                        <span class="kpi-label">ATS Structure</span>
+                        <span class="kpi-value" id="modal-candidate-ats">0/100</span>
+                    </div>
+                    <div class="kpi-tile">
+                        <span class="kpi-label">Word Count</span>
+                        <span class="kpi-value" id="modal-candidate-words">0</span>
+                    </div>
+                    <div class="kpi-tile">
+                        <span class="kpi-label">Contact Info</span>
+                        <span class="kpi-value kpi-value-sm" id="modal-candidate-contact">—</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Matching Skills &amp; Keywords (<span id="modal-candidate-skills-count">0</span>)</h3>
+                    <div class="tags-wrap" id="modal-candidate-skills-tags"></div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Missing Keywords (<span id="modal-candidate-missing-count">0</span>)</h3>
+                    <div class="tags-wrap" id="modal-candidate-missing-tags"></div>
+                </div>
+
+                <div class="modal-section" id="modal-issues-section">
+                    <h3 class="modal-section-title">Structure Notes</h3>
+                    <ul class="issues-list" id="modal-candidate-issues"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="modal-close-footer-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings & AI Status Modal -->
+    <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="settings-modal-title">Settings &amp; AI Status</h2>
+                    <p class="meta-text">Preferences are saved locally in your browser.</p>
+                </div>
+                <button type="button" class="icon-btn" id="close-settings-modal" aria-label="Close settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <h3 class="modal-section-title">Appearance</h3>
+                    <div class="segmented-control" role="group" aria-label="Theme selection">
+                        <button type="button" class="segment-btn" data-set-theme="dark">Dark</button>
+                        <button type="button" class="segment-btn" data-set-theme="light">Light</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3 class="modal-section-title">Backend AI Connection</h3>
+                    <div class="status-detail-card" id="settings-ai-details">
+                        <div class="status-detail-row">
+                            <span>Provider</span>
+                            <strong id="settings-provider-label">Checking…</strong>
+                        </div>
+                        <div class="status-detail-row">
+                            <span>Model</span>
+                            <strong id="settings-model-label">—</strong>
+                        </div>
+                        <div class="status-detail-row">
+                            <span>Max PDF Upload</span>
+                            <strong id="settings-upload-limit">10 MB</strong>
+                        </div>
+                    </div>
+                    <p class="meta-text" style="margin-top: 0.75rem;">
+                        To enable full live general-purpose AI responses, create a <code>.env</code> file next to <code>app.py</code> (see <code>.env.example</code>) with <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code>, then restart the server. API keys are never sent to the browser.
+                    </p>
+                </div>
+
+                <div class="settings-group">
+                    <h3 class="modal-section-title">Local Data</h3>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary btn-sm" id="settings-clear-chats">Clear AI Chats</button>
+                        <button type="button" class="btn btn-secondary btn-sm danger-text" id="settings-clear-history">Clear Analysis History</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm" id="settings-done-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
