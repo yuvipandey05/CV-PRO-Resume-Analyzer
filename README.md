@@ -121,3 +121,9 @@ GitHub: [Add your GitHub profile link](https://github.com/yuvipandey05)
 ---
 
 *Built to make resume evaluation and job matching smarter and easier.*
+
+## 📸 Project Screenshots
+
+### Homepage
+![CV-PRO Homepage](screenshots/homepage.png)
+
